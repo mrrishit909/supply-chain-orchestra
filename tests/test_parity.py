@@ -47,7 +47,9 @@ def test_highs_wasm_reproduces_every_vector():
 
 
 @pytest.mark.slow
-def test_published_artifacts_are_byte_identical_on_rerun(tmp_path, monkeypatch):
+def test_published_artifacts_are_byte_identical_on_rerun(tmp_path, monkeypatch, raw_ready):
+    if not raw_ready:
+        pytest.skip("data/raw missing; run pipelines.ingest")
     from pipelines import publish
     monkeypatch.setattr(publish, "PUBLIC", tmp_path)
     monkeypatch.setattr(publish, "MANIFESTS", tmp_path)

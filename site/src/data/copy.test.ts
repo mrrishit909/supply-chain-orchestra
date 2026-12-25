@@ -34,6 +34,6 @@ describe("copy parity", () => {
   });
   it("no U+2014 or U+2015 anywhere in the shipped copy or data strings", () => {
     const all = JSON.stringify([meta, facts]);
-    expect(/[—―]/.test(all)).toBe(false);
+    expect(/[\u2014\u2015]/.test(all)).toBe(false);
   });
 });
